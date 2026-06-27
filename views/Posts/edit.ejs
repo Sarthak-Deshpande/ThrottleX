@@ -1,0 +1,103 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row">
+<div class="col-8 offset-2">
+
+    <div class="form-header">
+        <p class="form-eyebrow">Editing Submission</p>
+        <h3>Update Your Ride</h3>
+    </div>
+
+    <form method="post" action="/posts/<%= post._id %>?_method=PUT" class="ride-form needs-validation" novalidate enctype="multipart/form-data">
+
+        <div class="form-section">
+            <p class="section-label">The Story</p>
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" name="post[title]" id="title" value="<%= post.title %>" required class="form-control">
+                <div class="invalid-feedback">
+                    Please enter valid title!
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="post[description]" id="description" rows="5" required class="form-control"><%= post.description %></textarea>
+                <div class="invalid-feedback">
+                    Please enter valid description!
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <p class="section-label">The Machine</p>
+
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label for="bike-name" class="form-label">Bike Name</label>
+                    <input type="text" name="post[bikeName]" id="bike-name" value="<%= post.bikeName %>" class="form-control" required>
+                    <div class="invalid-feedback">
+                        Please enter valid bike-name!
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label for="bikeCC" class="form-label">Engine (CC)</label>
+                    <input type="number" name="post[bikeCC]" id="bikeCC" value="<%= post.bikeCC %>" required class="form-control">
+                    <div class="invalid-feedback">
+                        Please enter valid cc-number!
+                    </div>
+                </div>
+            </div>
+
+            <label for="image" class="form-label">Update Image (optional)</label>
+            <input type="file" name="image" id="image" class="form-control" accept="image/*">
+
+            <% if(post.image && post.image.url) { %>
+            <div class="current-image-preview mt-2">
+                <p class="section-label" style="margin-bottom: 6px;">Current Image</p>
+                <img src="<%= post.image.url %>" alt="Current post image" style="width: 160px; border-radius: 6px;">
+            </div>
+            <% } %>
+        </div>
+
+        <div class="form-section">
+            <p class="section-label">The Route</p>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="post[location]" id="location" value="<%= post.location %>" required class="form-control">
+                    <div class="invalid-feedback">
+                        Please enter valid location!
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" name="post[country]" id="country" value="<%= post.country %>" required class="form-control">
+                    <div class="invalid-feedback">
+                        Please enter valid country!
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="rideTags" class="form-label">Ride Tags</label>
+                <input type="text" name="post[rideTags]" id="rideTags" value="<%= post.rideTags.join(', ') %>" required class="form-control">
+                <div class="invalid-feedback">
+                    Please enter valid tags!
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-throttle">Update Ride</button>
+            <a href="/posts/<%= post._id %>" class="btn btn-outline-throttle">Cancel</a>
+        </div>
+        <br>
+    </form>
+
+</div>
+</div>

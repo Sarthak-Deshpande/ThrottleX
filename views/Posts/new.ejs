@@ -1,0 +1,99 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row">
+<div class="col-8 offset-2">
+
+    <div class="form-header">
+        <p class="form-eyebrow">New Submission</p>
+        <h3>Share Your Ride</h3>
+    </div>
+
+    <form method="post" action="/posts" class="ride-form needs-validation" novalidate enctype="multipart/form-data">
+
+        <div class="form-section">
+            <p class="section-label">The Story</p>
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" name="post[title]" id="title" required class="form-control" placeholder="e.g. Sunday Morning Highway Blast">
+                <div class="invalid-feedback">
+                    Please enter valid title!
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="post[description]" id="description" rows="5" required class="form-control" placeholder="Tell the story behind this ride..."></textarea>
+                <div class="invalid-feedback">
+                    Please enter valid description!
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <p class="section-label">The Machine</p>
+
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label for="bike-name" class="form-label">Bike Name</label>
+                    <input type="text" name="post[bikeName]" id="bike-name" class="form-control" required placeholder="e.g. Royal Enfield Himalayan">
+                    <div class="invalid-feedback">
+                        Please enter valid bike-name!
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label for="bikeCC" class="form-label">Engine (CC)</label>
+                    <input type="number" name="post[bikeCC]" id="bikeCC" class="form-control" required placeholder="411">
+                    <div class="invalid-feedback">
+                        Please enter valid cc-number!
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Upload Image</label>
+                <input type="file" name="image" id="image" class="form-control" required accept="image/*">
+                <div class="invalid-feedback">
+                    Please upload valid image!
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <p class="section-label">The Route</p>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="post[location]" id="location" class="form-control" required placeholder="e.g. Khardung La, Ladakh">
+                    <div class="invalid-feedback">
+                        Please enter valid location!
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" name="post[country]" id="country" class="form-control" required placeholder="India">
+                    <div>
+                        Please enter valid country!
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="rideTags" class="form-label">Ride Tags</label>
+                <input type="text" name="post[rideTags]" id="rideTags" class="form-control" required placeholder="e.g. Highway, Solo, Adventure">
+                <div class="invalid-feedback">
+                    Please enter valid tags!
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-throttle">Publish Ride</button>
+        <br><br>
+
+    </form>
+
+</div>
+</div>

@@ -1,0 +1,29 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="feed-header">
+    <h1>All Posts</h1>
+    <p class="feed-subtext"><%= allPost.length %> rides shared by the community</p>
+</div>
+
+<div class="post-grid">
+    <% for(let post of allPost) { %>
+        <a href="/posts/<%= post._id %>" class="post-card">
+
+            <div class="card-img-wrap">
+                <img src="<%= post.image.url %>" class="card-img" alt="<%= post.title %>">
+                <span class="cc-badge"><%= post.bikeCC %> cc</span>
+            </div>
+
+            <div class="card-body">
+                <p class="bike-name"><%= post.bikeName %></p>
+                <h5 class="card-title"><%= post.title %></h5>
+
+                <div class="card-meta">
+                    <span><i class="bi bi-geo-alt"></i> <%= post.location %></span>
+                    <span class="likes"><i class="bi bi-fire"></i> <%= post.likes.length %></span>
+                </div>
+            </div>
+
+        </a>
+    <% } %>
+</div>

@@ -1,0 +1,118 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row">
+<div class="col-10 offset-1">
+
+    <a href="/posts" class="back-link">← Back to All Posts</a>
+
+    <div class="show-hero-wrap">
+        <img src="<%= post.image.url %>" alt="<%= post.title %>" class="show-hero">
+        <span class="cc-badge-lg"><%= post.bikeCC %> cc</span>
+    </div>
+
+    <% if(post.rideTags && post.rideTags.length > 0) { %>
+    <div class="tags">
+        <% post.rideTags.forEach(tag => { %>
+            <span class="tag">#<%= tag.trim() %></span>
+        <% }) %>
+    </div>
+    <% } %>
+
+    <h1 class="post-title"><%= post.title %></h1>
+
+    <div class="post-author">
+        <i class="bi bi-person-circle"></i>
+        Posted by <span class="author-name"><%= post.author ? post.author.username : "Unknown Rider" %></span>
+    </div>
+
+    <div class="spec-card">
+        <div class="spec-item">
+            <p class="spec-label">Bike</p>
+            <p class="spec-value"><%= post.bikeName %></p>
+        </div>
+        <div class="spec-item">
+            <p class="spec-label">Location</p>
+            <p class="spec-value"><i class="bi bi-geo-alt"></i> <%= post.location %></p>
+        </div>
+        <div class="spec-item">
+            <p class="spec-label">Country</p>
+            <p class="spec-value"><%= post.country %></p>
+        </div>
+        <div class="spec-item">
+            <p class="spec-label">Posted</p>
+            <p class="spec-value"><%= new Date(post.createdAt).toDateString() %></p>
+        </div>
+    </div>
+
+    <div class="map-section">
+        <p class="section-label">Where This Ride Happened</p>
+        <div class="map-embed">
+            <iframe
+                width="100%"
+                height="300"
+                style="border:0; border-radius: 6px;"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=<%= encodeURIComponent(post.location + ', ' + post.country) %>&output=embed">
+            </iframe>
+        </div>
+    </div>
+
+    <p class="section-label">Ride Story</p>
+    <p class="description"><%= post.description %></p>
+
+    <div class="likes-row">
+        <form action="/posts/<%= post._id %>/like" method="post" class="like-form">
+            <button type="submit" class="like-btn <% if(currUser && post.likes.some(l => l.equals(currUser._id))) { %>liked<% } %>">
+                <i class="bi bi-fire"></i>
+            </button>
+        </form>
+        <span><%= post.likes.length %> rider<%= post.likes.length !== 1 ? 's' : '' %> liked this</span>
+    </div>
+
+    <div class="comments-section">
+        <p class="section-label">Rider Comments (<%= post.comments.length %>)</p>
+
+        <form action="/posts/<%= post._id %>/comments" method="post" novalidate class="comment-form needs-validation">
+            <textarea name="comment[content]" rows="2" class="form-control" placeholder="Share your thoughts on this ride..." required></textarea>
+            <div class="invalid-feedback">
+                Please submit some commnets for post!
+            </div>
+            <button type="submit" class="btn btn-throttle btn-sm mt-2">Post Comment</button>
+        </form>
+
+        <div class="comment-list">
+        <% for(let comment of post.comments) { %>
+            <div class="comment-card">
+            <div class="comment-author">
+                <i class="bi bi-person-circle"></i>
+                <%= comment.author ? comment.author.username : "Unknown Rider" %>
+            </div>
+            <p class="comment-content"><%= comment.content %></p>
+            <div class="comment-meta">
+                <span><%= new Date(comment.createdAt).toDateString() %></span>
+            <% if(currUser && comment.author && comment.author.equals(currUser._id)) { %>
+            <form action="/posts/<%= post._id %>/comments/<%= comment._id %>?_method=DELETE" method="post">
+                <button type="submit" class="comment-delete">Delete</button>
+            </form>
+           <% } %>
+           </div>
+           </div>
+           <% } %>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <% if(currUser && post.author.equals(currUser._id)) { %>
+    <div class="d-flex gap-2 mb-5">
+        <a href="/posts/<%= post._id %>/edit" class="btn btn-throttle">Edit Post</a>
+        <form action="/posts/<%= post._id %>?_method=DELETE" method="POST">
+            <button type="submit" class="btn btn-outline-throttle">Delete</button>
+        </form>
+    </div>
+    <% } %>
+
+</div>
+</div>
