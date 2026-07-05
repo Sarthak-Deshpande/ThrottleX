@@ -76,7 +76,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-    res.send("Hello ThrottleX");
+    res.redirect("/posts");
 });
 
 // Post routes
